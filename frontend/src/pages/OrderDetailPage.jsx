@@ -9,6 +9,7 @@ import {
 import { Add, Remove, Delete, Search, Print, Close } from '@mui/icons-material';
 import api from '../services/api';
 import { formatRupiah } from '../utils/format';
+import { useSnackbar } from '../contexts/SnackbarContext';
 
 const categories = ['appetizers', 'main_course', 'desserts', 'beverages', 'salads'];
 
@@ -20,6 +21,7 @@ export default function OrderDetailPage() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('');
+  const { showSnackbar } = useSnackbar();
 
   const fetchOrder = () => {
     api.get(`/orders/${id}`)
@@ -61,8 +63,13 @@ export default function OrderDetailPage() {
 
   const closeOrder = async () => {
     if (!confirm('Close this order and free the table?')) return;
-    await api.put(`/orders/${id}/close`);
-    fetchOrder();
+    try {
+      await api.put(`/orders/${id}/close`);
+      showSnackbar('Order closed successfully', 'success');
+      fetchOrder();
+    } catch (err) {
+      showSnackbar(err.response?.data?.message || 'Failed to close order', 'error');
+    }
   };
 
   const downloadReceipt = async () => {
@@ -77,7 +84,7 @@ export default function OrderDetailPage() {
       link.remove();
       window.URL.revokeObjectURL(url);
     } catch {
-      alert('Failed to download receipt');
+      showSnackbar('Failed to download receipt', 'error');
     }
   };
 

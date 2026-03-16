@@ -9,6 +9,7 @@ import {
 import { Add, Edit, Delete, Search } from '@mui/icons-material';
 import api from '../services/api';
 import { formatRupiah } from '../utils/format';
+import { useSnackbar } from '../contexts/SnackbarContext';
 
 const categories = ['appetizers', 'main_course', 'desserts', 'beverages', 'salads'];
 
@@ -23,6 +24,7 @@ export default function MenuItemsPage() {
   const [editItem, setEditItem] = useState(null);
   const [form, setForm] = useState(emptyItem);
   const [saving, setSaving] = useState(false);
+  const { showSnackbar } = useSnackbar();
 
   const fetchItems = () => {
     const params = {};
@@ -52,13 +54,15 @@ export default function MenuItemsPage() {
     try {
       if (editItem) {
         await api.put(`/menu-items/${editItem.id}`, form);
+        showSnackbar('Menu item updated', 'success');
       } else {
         await api.post('/menu-items', form);
+        showSnackbar('Menu item created', 'success');
       }
       setDialogOpen(false);
       fetchItems();
     } catch (err) {
-      alert(err.response?.data?.message || 'Failed to save');
+      showSnackbar(err.response?.data?.message || 'Failed to save', 'error');
     } finally {
       setSaving(false);
     }
@@ -68,9 +72,10 @@ export default function MenuItemsPage() {
     if (!confirm('Delete this menu item?')) return;
     try {
       await api.delete(`/menu-items/${id}`);
+      showSnackbar('Menu item deleted', 'success');
       fetchItems();
     } catch (err) {
-      alert(err.response?.data?.message || 'Failed to delete');
+      showSnackbar(err.response?.data?.message || 'Failed to delete', 'error');
     }
   };
 

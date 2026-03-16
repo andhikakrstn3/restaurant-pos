@@ -8,6 +8,7 @@ import {
 import { TableBar, CheckCircle } from '@mui/icons-material';
 import api from '../services/api';
 import { useAuth } from '../contexts/AuthContext';
+import { useSnackbar } from '../contexts/SnackbarContext';
 
 export default function DashboardPage() {
   const [tables, setTables] = useState([]);
@@ -16,6 +17,7 @@ export default function DashboardPage() {
   const [selectedTable, setSelectedTable] = useState(null);
   const [notes, setNotes] = useState('');
   const { user } = useAuth();
+  const { showSnackbar } = useSnackbar();
   const navigate = useNavigate();
 
   const fetchTables = () => {
@@ -53,7 +55,7 @@ export default function DashboardPage() {
       setDialogOpen(false);
       navigate(`/orders/${res.data.id}`);
     } catch (err) {
-      alert(err.response?.data?.message || 'Failed to create order');
+      showSnackbar(err.response?.data?.message || 'Failed to create order', 'error');
     }
   };
 
