@@ -31,7 +31,10 @@ export default function DashboardPage() {
   const occupied = tables.filter(t => t.status === 'occupied').length;
 
   const handleTableClick = (table) => {
-    if (!user) return;
+    if (!user) {
+      navigate('/login');
+      return;
+    }
     if (table.status === 'occupied' && table.current_order) {
       navigate(`/orders/${table.current_order.id}`);
     } else if (table.status === 'available') {

@@ -6,16 +6,16 @@ import {
 } from '@mui/material';
 import {
   Menu as MenuIcon, Dashboard, Restaurant, Receipt,
-  MenuBook, Logout,
+  MenuBook, Logout, Login,
 } from '@mui/icons-material';
 import { useAuth } from '../contexts/AuthContext';
 
 const drawerWidth = 240;
 
-const menuItems = [
-  { text: 'Dashboard', icon: <Dashboard />, path: '/' },
-  { text: 'Menu Items', icon: <MenuBook />, path: '/menu-items' },
-  { text: 'Orders', icon: <Receipt />, path: '/orders' },
+const allMenuItems = [
+  { text: 'Dashboard', icon: <Dashboard />, path: '/', public: true },
+  { text: 'Menu Items', icon: <MenuBook />, path: '/menu-items', public: false },
+  { text: 'Orders', icon: <Receipt />, path: '/orders', public: false },
 ];
 
 export default function Layout() {
@@ -24,9 +24,11 @@ export default function Layout() {
   const navigate = useNavigate();
   const location = useLocation();
 
+  const visibleMenuItems = allMenuItems.filter(item => item.public || user);
+
   const handleLogout = async () => {
     await logout();
-    navigate('/login');
+    navigate('/');
   };
 
   const drawer = (
@@ -37,7 +39,7 @@ export default function Layout() {
       </Toolbar>
       <Divider />
       <List>
-        {menuItems.map((item) => (
+        {visibleMenuItems.map((item) => (
           <ListItemButton
             key={item.text}
             selected={location.pathname === item.path}
@@ -50,15 +52,23 @@ export default function Layout() {
       </List>
       <Divider />
       <Box sx={{ p: 2 }}>
-        <Typography variant="body2" color="text.secondary" gutterBottom>
-          {user?.name}
-        </Typography>
-        <Typography variant="caption" color="text.secondary" display="block" gutterBottom>
-          {user?.role?.toUpperCase()}
-        </Typography>
-        <Button size="small" startIcon={<Logout />} onClick={handleLogout}>
-          Logout
-        </Button>
+        {user ? (
+          <>
+            <Typography variant="body2" color="text.secondary" gutterBottom>
+              {user.name}
+            </Typography>
+            <Typography variant="caption" color="text.secondary" display="block" gutterBottom>
+              {user.role?.toUpperCase()}
+            </Typography>
+            <Button size="small" startIcon={<Logout />} onClick={handleLogout}>
+              Logout
+            </Button>
+          </>
+        ) : (
+          <Button size="small" variant="contained" startIcon={<Login />} onClick={() => navigate('/login')}>
+            Login
+          </Button>
+        )}
       </Box>
     </Box>
   );
@@ -71,7 +81,7 @@ export default function Layout() {
             <MenuIcon />
           </IconButton>
           <Typography variant="h6" noWrap>
-            {menuItems.find(i => i.path === location.pathname)?.text || 'Restaurant POS'}
+            {allMenuItems.find(i => i.path === location.pathname)?.text || 'Restaurant POS'}
           </Typography>
         </Toolbar>
       </AppBar>

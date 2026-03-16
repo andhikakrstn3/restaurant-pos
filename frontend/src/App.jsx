@@ -24,11 +24,13 @@ function App() {
         <AuthProvider>
           <Routes>
             <Route path="/login" element={<LoginPage />} />
-            <Route path="/" element={<ProtectedRoute><Layout /></ProtectedRoute>}>
+            <Route path="/" element={<Layout />}>
+              {/* Public route - guest can see table status */}
               <Route index element={<DashboardPage />} />
-              <Route path="menu-items" element={<MenuItemsPage />} />
-              <Route path="orders" element={<OrdersPage />} />
-              <Route path="orders/:id" element={<OrderDetailPage />} />
+              {/* Protected routes - require login */}
+              <Route path="menu-items" element={<ProtectedRoute><MenuItemsPage /></ProtectedRoute>} />
+              <Route path="orders" element={<ProtectedRoute><OrdersPage /></ProtectedRoute>} />
+              <Route path="orders/:id" element={<ProtectedRoute><OrderDetailPage /></ProtectedRoute>} />
             </Route>
           </Routes>
         </AuthProvider>
