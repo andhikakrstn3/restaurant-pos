@@ -4,7 +4,7 @@ Sistem Point of Sale (POS) untuk restoran dengan Laravel backend dan React front
 
 ## Tech Stack
 
-- **Backend:** Laravel 13 (PHP 8.4), MySQL 8.0, Laravel Sanctum
+- **Backend:** Laravel 12.x (PHP 8.4), MySQL 8.0, Laravel Sanctum
 - **Frontend:** React, Material UI, Vite
 - **Infrastructure:** Docker Compose
 
