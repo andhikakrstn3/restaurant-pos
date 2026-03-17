@@ -84,7 +84,7 @@ export default function MenuItemsPage() {
   }
 
   return (
-    <Box>
+    <Box sx={{ p: 3, maxWidth: 1280, mx: 'auto' }}>
       <Box sx={{ display: 'flex', gap: 2, mb: 3, flexWrap: 'wrap', alignItems: 'center' }}>
         <TextField
           size="small" placeholder="Search..." value={search}

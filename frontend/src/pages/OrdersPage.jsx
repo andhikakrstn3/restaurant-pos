@@ -28,7 +28,7 @@ export default function OrdersPage() {
   }
 
   return (
-    <Box>
+    <Box sx={{ p: 3, maxWidth: 1280, mx: 'auto' }}>
       <Box sx={{ mb: 3 }}>
         <ToggleButtonGroup
           value={statusFilter} exclusive size="small"
