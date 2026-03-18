@@ -18,6 +18,11 @@ class TableSeeder extends Seeder
                     $i <= 18 => 6,
                     default => 8,
                 },
+                'status' => match ($i) {
+                    17, 18 => 'reserved',
+                    19, 20 => 'inactive',
+                    default => 'available',
+                },
             ]);
         }
     }

@@ -20,6 +20,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Tables
     Route::get('/tables/{table}', [TableController::class, 'show']);
+    Route::put('/tables/{table}', [TableController::class, 'update']);
 
     // Orders
     Route::apiResource('orders', OrderController::class)->except(['update', 'destroy']);
