@@ -10,6 +10,7 @@ import { Add, Edit, Delete, Search } from '@mui/icons-material';
 import api from '../services/api';
 import { formatRupiah } from '../utils/format';
 import { useSnackbar } from '../contexts/SnackbarContext';
+import TopBar from '../components/TopBar';
 
 const categories = ['appetizers', 'main_course', 'desserts', 'beverages', 'salads'];
 
@@ -32,7 +33,7 @@ export default function MenuItemsPage() {
     if (categoryFilter) params.category = categoryFilter;
     api.get('/menu-items', { params })
       .then((res) => setItems(res.data.data))
-      .catch(console.error)
+      .catch(() => showSnackbar('Failed to load menu items', 'error'))
       .finally(() => setLoading(false));
   };
 
@@ -85,6 +86,7 @@ export default function MenuItemsPage() {
 
   return (
     <Box sx={{ p: 3, maxWidth: 1280, mx: 'auto' }}>
+      <TopBar />
       <Box sx={{ display: 'flex', gap: 2, mb: 3, flexWrap: 'wrap', alignItems: 'center' }}>
         <TextField
           size="small" placeholder="Search..." value={search}

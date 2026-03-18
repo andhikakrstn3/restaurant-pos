@@ -7,19 +7,22 @@ import {
 } from '@mui/material';
 import api from '../services/api';
 import { formatRupiah, formatDate } from '../utils/format';
+import { useSnackbar } from '../contexts/SnackbarContext';
+import TopBar from '../components/TopBar';
 
 export default function OrdersPage() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState('');
   const navigate = useNavigate();
+  const { showSnackbar } = useSnackbar();
 
   useEffect(() => {
     const params = {};
     if (statusFilter) params.status = statusFilter;
     api.get('/orders', { params })
       .then((res) => setOrders(res.data.data))
-      .catch(console.error)
+      .catch(() => showSnackbar('Failed to load orders', 'error'))
       .finally(() => setLoading(false));
   }, [statusFilter]);
 
@@ -29,6 +32,7 @@ export default function OrdersPage() {
 
   return (
     <Box sx={{ p: 3, maxWidth: 1280, mx: 'auto' }}>
+      <TopBar />
       <Box sx={{ mb: 3 }}>
         <ToggleButtonGroup
           value={statusFilter} exclusive size="small"

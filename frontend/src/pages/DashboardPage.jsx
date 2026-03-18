@@ -2,13 +2,13 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Box, Typography, Paper, CircularProgress, Dialog, DialogTitle,
-  DialogContent, DialogActions, Button, TextField, Avatar,
-  InputAdornment, Chip,
+  DialogContent, DialogActions, Button, TextField, Chip,
 } from '@mui/material';
-import { GridView, ViewList, Search, Login, Logout } from '@mui/icons-material';
+import { GridView, ViewList } from '@mui/icons-material';
 import api from '../services/api';
 import { useAuth } from '../contexts/AuthContext';
 import { useSnackbar } from '../contexts/SnackbarContext';
+import TopBar from '../components/TopBar';
 
 const COLS = 6;
 
@@ -40,7 +40,7 @@ export default function DashboardPage() {
   const fetchTables = () => {
     api.get('/tables')
       .then((res) => setTables(res.data.data))
-      .catch(console.error)
+      .catch(() => showSnackbar('Failed to load tables', 'error'))
       .finally(() => setLoading(false));
   };
 
@@ -101,60 +101,9 @@ export default function DashboardPage() {
     rows.push(tables.slice(i, i + COLS));
   }
 
-  const handleLogout = async () => {
-    try {
-      await api.post('/logout');
-    } catch {}
-    window.location.reload();
-  };
-
   return (
     <Box sx={{ p: 3, maxWidth: 1280, mx: 'auto' }}>
-      {/* Top Bar */}
-      <Box sx={{ display: 'flex', alignItems: 'center', mb: 3, gap: 2 }}>
-        <Button
-          sx={{
-            bgcolor: '#1f2937', color: '#fff', fontWeight: 700, textTransform: 'none',
-            borderRadius: '8px', px: 2, py: 0.8, fontSize: '0.9rem',
-            '&:hover': { bgcolor: '#374151' },
-          }}
-          onClick={() => navigate('/')}
-        >
-          RestaurantPOS
-        </Button>
-        <TextField
-          size="small" placeholder="Search table..."
-          InputProps={{ startAdornment: <InputAdornment position="start"><Search sx={{ color: '#9ca3af', fontSize: 20 }} /></InputAdornment> }}
-          sx={{
-            width: 240,
-            '& .MuiOutlinedInput-root': { borderRadius: '8px', bgcolor: '#fff' },
-          }}
-        />
-        <Box sx={{ flexGrow: 1 }} />
-        {user ? (
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-            <Avatar sx={{ width: 36, height: 36, bgcolor: '#6b7280', fontSize: '0.85rem' }}>
-              {user.name?.charAt(0)}
-            </Avatar>
-            <Box sx={{ textAlign: 'left' }}>
-              <Typography sx={{ fontSize: '0.85rem', fontWeight: 600, color: '#111827', lineHeight: 1.3 }}>
-                {user.name}
-              </Typography>
-              <Typography sx={{ fontSize: '0.7rem', color: '#9ca3af', lineHeight: 1.2 }}>
-                {user.role?.charAt(0).toUpperCase() + user.role?.slice(1)}
-              </Typography>
-            </Box>
-          </Box>
-        ) : (
-          <Button
-            variant="contained" size="small" startIcon={<Login />}
-            onClick={() => navigate('/login')}
-            sx={{ textTransform: 'none', bgcolor: '#1f2937', borderRadius: '8px', '&:hover': { bgcolor: '#374151' } }}
-          >
-            Login
-          </Button>
-        )}
-      </Box>
+      <TopBar />
 
       {/* Table Management Header */}
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
