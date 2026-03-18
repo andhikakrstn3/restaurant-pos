@@ -12,6 +12,7 @@ Sistem Point of Sale (POS) untuk restoran dengan Laravel backend dan React front
 
 ### Prerequisites
 - Docker & Docker Compose
+- Node.js & npm
 
 ### Setup
 
@@ -71,10 +72,11 @@ npm run dev
 | DELETE | /api/menu-items/{id}  | Delete           |
 
 ### Tables
-| Method | Endpoint          | Description                |
-|--------|-------------------|----------------------------|
-| GET    | /api/tables       | List all tables (public)   |
-| GET    | /api/tables/{id}  | Detail with current order  |
+| Method | Endpoint          | Description                          |
+|--------|-------------------|--------------------------------------|
+| GET    | /api/tables       | List all tables (public)             |
+| GET    | /api/tables/{id}  | Detail with current order (auth)     |
+| PUT    | /api/tables/{id}  | Update table status (auth)           |
 
 ### Orders (auth required)
 | Method | Endpoint                            | Description          |
@@ -91,16 +93,19 @@ npm run dev
 ## Fitur
 
 - Login dengan role pelayan/kasir
-- Dashboard dengan grid meja (warna menunjukkan status)
+- Dashboard publik dengan grid meja (warna menunjukkan 4 status: available, occupied, reserved, inactive)
+- Manajemen status meja (klik atau klik kanan untuk ubah status)
+- Quick Stats menampilkan jumlah meja per status
 - CRUD menu items dengan search dan filter kategori
-- Buat order, tambah/edit/hapus item
+- Buat order dari meja available, tambah/edit/hapus item
+- Halaman detail order dengan menu browser dan current order panel
 - Close order otomatis menghitung total dan membebaskan meja
-- Generate receipt PDF
+- Generate dan download receipt PDF
 
 ## Database Schema
 
 - `users` - role: pelayan, kasir
-- `tables` - status: available, occupied
+- `tables` - status: available, occupied, reserved, inactive
 - `menu_items` - category: appetizers, main_course, desserts, beverages, salads
 - `orders` - status: open, closed
 - `order_items` - quantity, unit_price, subtotal
